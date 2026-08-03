@@ -228,18 +228,14 @@ def perform_model(model, X_train, y_train, X_test, y_test, class_labels, cm_norm
     # Calculate overall accuracy
     accuracy = metrics.accuracy_score(y_true=y_test, y_pred=y_pred)
     results['accuracy'] = accuracy
-    print('---------------------')
-    print('|      Accuracy      |')
-    print('---------------------')
+    print('Accuracy')
     print('\n    {}\n\n'.format(accuracy))
     
     # Confusion matrix
     cm = metrics.confusion_matrix(y_test, y_pred)
     results['confusion_matrix'] = cm
     if print_cm: 
-        print('--------------------')
-        print('| Confusion Matrix |')
-        print('--------------------')
+        print('Confusion Matrix')
         print('\n {}'.format(cm))
         
     # Plot confusion matrix
@@ -249,9 +245,7 @@ def perform_model(model, X_train, y_train, X_test, y_test, class_labels, cm_norm
     plt.show()
     
     # Classification report
-    print('-------------------------')
-    print('| Classification Report |')
-    print('-------------------------')
+    print('Classification Report')
     classification_report = metrics.classification_report(y_test, y_pred)
     results['classification_report'] = classification_report
     print(classification_report)
@@ -260,24 +254,16 @@ def perform_model(model, X_train, y_train, X_test, y_test, class_labels, cm_norm
     return results
 
 def print_grid_search_attributes(model):
-    print('--------------------------')
-    print('|      Best Estimator     |')
-    print('--------------------------')
+    print('Best Estimator')
     print('\n\t{}\n'.format(model.best_estimator_))
 
-    print('--------------------------')
-    print('|     Best parameters     |')
-    print('--------------------------')
+    print('Best parameters')
     print('\tParameters of best estimator : \n\n\t{}\n'.format(model.best_params_))
 
-    print('---------------------------------')
-    print('|   No of CrossValidation sets   |')
-    print('--------------------------------')
+    print('No of CrossValidation sets')
     print('\n\tTotal number of cross validation sets: {}\n'.format(model.n_splits_))
 
-    print('--------------------------')
-    print('|        Best Score       |')
-    print('--------------------------')
+    print('Best Score')
     print('\n\tAverage Cross Validate scores of best estimator : \n\n\t{}\n'.format(model.best_score_))
 
 #%%
@@ -487,9 +473,9 @@ print("\nEvaluating LSTM performance on test data...")
 
 # Evaluate test loss and accuracy
 score = model.evaluate(X_test_dl, Y_test_dl, verbose=0)
-print('---------------------')
-print('|    LSTM Results    |')
-print('---------------------')
+
+print('LSTM Results')
+
 print(f'Test Loss     : {score[0]:.4f}')
 print(f'Test Accuracy : {score[1]*100:.2f}%')
 
@@ -513,9 +499,7 @@ def generate_dl_crosstab(Y_true, Y_pred):
 
     return pd.crosstab(true_labels, pred_labels, rownames=['True'], colnames=['Pred'])
 
-print('\n------------------------')
-print('| DL Confusion Matrix  |')
-print('\n------------------------')
+print('DL Confusion Matrix')
 # Generate predictions (returns probability distributions)
 raw_predictions = model.predict(X_test_dl)
 print(generate_dl_crosstab(Y_test_dl, raw_predictions))
@@ -577,9 +561,7 @@ history = model.fit(
 print("\nEvaluating CNN-LSTM performance on test data...")
 
 score = model.evaluate(X_test_dl, Y_test_dl, verbose=0)
-print('-------------------------')
-print('|   CNN-LSTM Results    |')
-print('-------------------------')
+print('CNN-LSTM Results')
 print(f'Test Loss     : {score[0]:.4f}')
 print(f'Test Accuracy : {score[1]*100:.2f}%')
 
@@ -597,9 +579,7 @@ def generate_dl_crosstab(Y_true, Y_pred):
     pred_labels = pd.Series([ACTIVITIES_DL[y] for y in np.argmax(Y_pred, axis=1)])
     return pd.crosstab(true_labels, pred_labels, rownames=['True'], colnames=['Pred'])
 
-print('\n------------------------')
-print('| DL Confusion Matrix  |')
-print('\n------------------------')
+print('DL Confusion Matrix')
 raw_predictions = model.predict(X_test_dl)
 print(generate_dl_crosstab(Y_test_dl, raw_predictions))
 # %%
